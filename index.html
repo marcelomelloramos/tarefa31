@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#113f46">
+  <meta name="description" content="Diário de Bordo: registre, consulte e organize suas atividades diárias, mesmo offline.">
+  <title>Diário de Bordo | Seu registro diário</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container barra-topo">
+      <a href="./" class="marca" aria-label="Diário de Bordo, página inicial">
+        <span class="marca-icone" aria-hidden="true">✦</span>
+        Diário<span>de Bordo</span>
+      </a>
+      <div class="acoes-topo">
+        <span class="indicador-online" id="status-conexao" role="status">Verificando conexão</span>
+        <button id="botao-instalar" class="botao instalar" type="button" hidden>Instalar aplicativo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="apresentacao" aria-labelledby="titulo-principal">
+      <div>
+        <span class="rotulo">REGISTRO PESSOAL · PWA</span>
+        <h1 id="titulo-principal">Cada dia merece<br><em>ser lembrado.</em></h1>
+        <p>Anote suas atividades, organize suas lembranças e consulte tudo até mesmo sem internet.</p>
+      </div>
+      <div class="selo" aria-label="As entradas são armazenadas neste navegador">
+        <span class="selo-simbolo" aria-hidden="true">✎</span>
+        <strong>Seu espaço, suas histórias</strong>
+        <small>Salvo neste dispositivo</small>
+      </div>
+    </section>
+
+    <div class="painel-grid">
+      <section class="cartao editor" aria-labelledby="titulo-formulario">
+        <div class="secao-topo">
+          <span class="icone-titulo" aria-hidden="true">＋</span>
+          <div>
+            <p class="subtitulo">NOVA ANOTAÇÃO</p>
+            <h2 id="titulo-formulario">Registrar atividade</h2>
+          </div>
+        </div>
+
+        <form id="formulario-entrada">
+          <label for="titulo">Título <span class="obrigatorio">*</span></label>
+          <input id="titulo" name="titulo" type="text" maxlength="80" placeholder="Ex.: Finalizei meu projeto" required>
+
+          <label for="descricao">Descrição <span class="obrigatorio">*</span></label>
+          <textarea id="descricao" name="descricao" rows="5" maxlength="1000" placeholder="O que aconteceu hoje?" required></textarea>
+
+          <label for="data">Data <span class="obrigatorio">*</span></label>
+          <input id="data" name="data" type="date" required>
+
+          <div class="acoes-formulario">
+            <button id="botao-salvar" class="botao principal" type="submit">Salvar registro</button>
+            <button id="botao-cancelar" class="botao discreto" type="button" hidden>Cancelar edição</button>
+          </div>
+          <p id="mensagem-formulario" class="mensagem-formulario" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="registros" id="registros" aria-labelledby="titulo-registros">
+        <div class="lista-cabecalho">
+          <div>
+            <p class="subtitulo">SUAS MEMÓRIAS</p>
+            <h2 id="titulo-registros">Meu diário</h2>
+          </div>
+          <span id="contador" class="contador" aria-live="polite">0 registros</span>
+        </div>
+
+        <div id="lista-entradas" class="lista-entradas" aria-live="polite"></div>
+
+        <div id="estado-vazio" class="estado-vazio">
+          <div class="vazio-icone" aria-hidden="true">✎</div>
+          <h3>Seu diário começa aqui</h3>
+          <p>Registre a primeira atividade usando o formulário ao lado.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape container">
+    <span>Diário de Bordo · EBAC Full Stack · Tarefa 31</span>
+    <span>Disponível offline após a primeira visita</span>
+  </footer>
+</body>
+</html>
